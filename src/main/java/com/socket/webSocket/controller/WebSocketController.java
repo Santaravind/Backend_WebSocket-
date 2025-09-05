@@ -19,18 +19,33 @@ public class WebSocketController {
     public notificationService  service;
 
     @MessageMapping("/sendNotification")
-    @SendTo("/topic/notification")
+    @SendTo("/topic/notifications")
     public Notificationdto sendNotification(@Payload Notificationdto dto){
 
         service.saveNotification(dto);
 
         return dto;
-         //return  message;
+
     }
 
-    @GetMapping("/getAllNotifications")
-    public List<Notification> getAll() {
-        return service.getAllNotifications();
-    }
+//
+//    public String sendNotification(@Payload String message){
+//        System.out.println("Message"+message);
+//        return message;
+//    }
+
+
+//    public Notificationdto sendNotification(@Payload Notificationdto dto){
+//
+//        service.saveNotification(dto);
+//
+//        return dto;
+//         //return  message;
+//    }
+//
+//    @GetMapping("/getAllNotifications")
+//    public List<Notification> getAll() {
+//        return service.getAllNotifications();
+//    }
 
 }
